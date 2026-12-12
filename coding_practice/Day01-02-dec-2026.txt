@@ -1,0 +1,185 @@
+
+1.  df -h
+    Displays disk space usage for mounted filesystems in a human-readable format.
+
+2.  sudo dnf -git -y
+    This appears to be an incorrect DNF command. To install Git on a DNF-based Linux system, use: sudo dnf install git -y.
+
+3.  sudo yum install git -y
+    Installs Git using the YUM package manager and automatically answers yes to the installation prompt.
+
+4.  git status
+    Shows the current Git repository status, including modified, staged, and untracked files.
+
+5.  pwd
+    Prints the full path of the current working directory.
+
+6.  mkdir -p pathnex
+    Creates a directory named pathnex; the -p option also creates missing parent directories and avoids an error if the directory already exists.
+
+7.  ls -lrt
+    Lists files in long format, sorted by modification time, with the newest entries at the bottom.
+
+8.  cd pathnex/
+    Changes the current working directory to the pathnex directory.
+
+9.  touch harshal
+    Creates an empty file named harshal, or updates its timestamp if it already exists.
+
+10. touch har maha swayam
+    Creates three empty files named har, maha, and swayam.
+
+11. git init
+    Initializes a new Git repository in the current directory by creating a .git directory.
+
+12. git add har
+    Stages the file named har so its changes can be included in the next commit.
+
+13. git commit -m "OPS-01-ted-dev"
+    Creates a commit containing the staged changes and attaches the message OPS-01-ted-dev.
+
+14. git log
+    Displays the repository's commit history, including commit IDs, authors, dates, and messages.
+
+15. git add maha
+    Stages the file named maha so its changes can be included in the next commit.
+
+16. vi har
+    Opens the file har in the vi text editor so you can view or edit its contents.
+
+17. ls -la
+    Lists all files, including hidden files, in long format; useful for checking the .git directory.
+
+18. git remote
+    Lists the names of the remote repositories configured for the current Git repository.
+
+19. git remote add origin git@github.com:harshalmahajan7875/Harshal_DO.git
+    Adds a remote repository named origin using the GitHub SSH URL provided.
+
+20. git push har
+    Attempts to push commits to a remote named har. This will work only if a remote with that name is configured; otherwise Git reports that the remote is unknown.
+
+21. git commit -m "ops-DO02"
+    Creates a commit from the currently staged changes with the message ops-DO02.
+
+22. git show --stat HEAD
+    Shows details of the latest commit (HEAD), including the files changed and a summary of the number of insertions and deletions.
+
+23. git log --oneline
+    Displays the commit history in a compact, one-line-per-commit format.
+
+24. git show --name-status HEAD
+    Displays the latest commit and lists the affected files with their change status, such as added, modified, or deleted.
+
+25. git push origin master
+    Pushes the local master branch to the remote repository named origin. The remote branch is updated with the local commits.
+
+26. git@github.com:harshalmahajan7875/Harshal_DO.git
+    This is a GitHub SSH repository URL, not a shell command by itself. It identifies the remote repository.
+
+27. ssh -T git@github.com
+    Tests SSH authentication with GitHub and reports whether the SSH key is accepted.
+
+28. ls -la ~/.ssh
+    Lists the contents of the user's .ssh directory, where SSH keys and configuration files are commonly stored.
+
+29. history
+    Displays the commands previously entered in the current shell history.
+
+SUGGESTED GIT WORKFLOW
+======================
+
+1. Create or enter your project directory:
+   mkdir -p pathnex
+   cd pathnex/
+
+2. Create files and initialize Git:
+   touch har maha swayam
+   git init
+
+3. Check the repository and stage the file you want to commit:
+   git status
+   git add har
+
+4. Commit the staged changes:
+   git commit -m "OPS-01-ted-dev"
+
+5. Configure the GitHub remote (only once per repository):
+   git remote add origin git@github.com:harshalmahajan7875/Harshal_DO.git
+
+6. Test SSH access to GitHub:
+   ssh -T git@github.com
+
+7. Push your local master branch to GitHub:
+   git push origin master
+
+IMPORTANT NOTES
+===============
+
+- Run Git commands from inside the project directory.
+- Use git status to check which files are untracked, modified, or staged.
+- Run git add before git commit; Git commits only staged changes.
+- Configure the remote with git remote add origin only once. If origin is already configured, check it with: git remote -v.
+- The command `git push har` uses a remote named `har`, whereas your configured remote is named `origin`. Use `git push origin master` for the remote shown in your history.
+- The command `sudo dnf -git -y` is likely a typing mistake; use `sudo dnf install git -y` when using DNF.
+- Your history uses the branch name `master`. Some repositories use `main` instead; use the branch name that actually exists in your repository.
+
+
+EC2 TO GITHUB — SSH KEY GENERATION AND PUSH FLOW
+================================================
+
+This section explains how to connect your EC2 instance to GitHub using an SSH key and push your project.
+
+1.  ssh-keygen -t ed25519 -C "your_email@example.com"
+    Generates a new Ed25519 SSH key pair. Replace the email with the email associated with your GitHub account; press Enter to accept the default file location.
+
+2.  ls -la ~/.ssh
+    Checks the .ssh directory to see whether the SSH key files were created.
+
+3.  eval "$(ssh-agent -s)"
+    Starts the SSH agent in the current shell session so it can manage your SSH keys.
+
+4.  ssh-add ~/.ssh/id_ed25519
+    Adds your private SSH key to the SSH agent for authentication.
+
+5.  cat ~/.ssh/id_ed25519.pub
+    Displays your public SSH key so you can copy it. Copy only the public key ending in .pub.
+
+6.  Add the public key to GitHub
+    In GitHub, open Settings → SSH and GPG keys → New SSH key, give it a title such as "My EC2 Instance", paste the copied public key, and save it.
+
+7.  ssh -T git@github.com
+    Tests the SSH connection between your EC2 instance and GitHub. On first connection, verify the host fingerprint prompt before typing yes. A successful authentication message confirms that GitHub accepted the key.
+
+8.  git remote -v
+    Checks the remote repository URLs configured for your local project.
+
+9.  git remote add origin git@github.com:USERNAME/REPOSITORY.git
+    Connects your local repository to your GitHub repository using SSH. Replace USERNAME and REPOSITORY with your actual GitHub username and repository name; run this only if origin is not already configured.
+
+10. git add .
+    Stages all new and modified files in the current project directory for the next commit. Check the files with git status before committing.
+
+11. git commit -m "Your commit message"
+    Saves the staged changes as a commit with a descriptive message.
+
+12. git branch
+    Shows your local branches and identifies the currently checked-out branch.
+
+13. git push -u origin master
+    Pushes the master branch to the GitHub remote named origin and sets it as the upstream branch. If your branch is named main, use: git push -u origin main.
+
+14. git push
+    Pushes later commits to the already-configured upstream branch; use this after the first successful push with -u.
+
+IMPORTANT SSH SECURITY NOTES
+============================
+
+- Never share your private key: ~/.ssh/id_ed25519. Never paste it into GitHub, a chat, or a ticket.
+- Add only the public key: ~/.ssh/id_ed25519.pub to GitHub.
+- If a key with the same filename already exists, do not overwrite it unless you understand the impact. You can choose a different filename when ssh-keygen asks where to save the key.
+- If GitHub reports "Permission denied (publickey)", check that the public key was added to the correct GitHub account, the SSH agent has the key loaded, and your remote URL uses the SSH format.
+- If origin already exists but has the wrong URL, update it with:
+  git remote set-url origin git@github.com:USERNAME/REPOSITORY.git
+- Before pushing, confirm the branch name with git branch and check pending changes with git status.
+
