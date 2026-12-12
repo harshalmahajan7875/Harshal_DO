@@ -1,0 +1,36 @@
+top	Displays real-time CPU, memory, and running process information.
+top -u oracle	Displays processes running under the oracle user.
+vi filename	Opens or creates a file for editing.
+i	Enters insert mode in VI editor.
+Esc	Exits insert mode and returns to command mode.
+:w	Saves the file.
+:q	Exits the VI editor.
+:wq	Saves and exits the VI editor.
+:q!	Exits without saving changes.
+dd	Deletes the current line in VI.
+yy	Copies the current line in VI.
+p	Pastes copied content in VI.
+chmod	Changes file or directory permissions.
+chmod 755 file	Gives owner full permissions and group/others read and execute permissions.
+chmod 777 file	Gives read, write, and execute permissions to everyone.
+chmod +x script.sh	Adds execute permission to a script.
+chown	Changes file or directory ownership.
+chown oracle file	Changes file ownership to oracle.
+chown oracle:dba file	Changes owner to oracle and group to dba.
+chown -R oracle:dba /path	Recursively changes ownership of a directory and its contents.
+useradd username	Creates a new Linux user.
+useradd -m username	Creates a user with a home directory.
+passwd username	Sets or changes a user's password.
+userdel username	Deletes a Linux user.
+id username	Displays user ID, primary group, and supplementary groups.
+groupadd dba	Creates a new group named dba.
+groupdel dba	Deletes a Linux group.
+usermod -aG dba username	Adds a user to the supplementary dba group.
+groups username	Displays the groups to which a user belongs.
+cat /etc/passwd	Displays Linux user account information.
+cat /etc/group	Displays Linux group information.
+sudo command	Executes a command with elevated privileges.
+sudo -l	Displays commands the current user is allowed to execute using sudo.
+visudo	Safely edits the sudoers configuration file.
+whoami	Displays the current logged-in username.
+su - username	Switches to another user with a login environment.
